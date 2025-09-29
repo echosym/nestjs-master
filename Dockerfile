@@ -1,5 +1,5 @@
 # Build stage
-FROM node:20.15.1-alpine AS builder
+FROM node:24.9.0-alpine AS builder
 
 # Install pnpm
 RUN npm install -g pnpm@10.16.1
@@ -19,7 +19,7 @@ COPY . .
 RUN pnpm run db:generate && pnpm run build
 
 # Production stage
-FROM node:20.15.1-alpine AS production
+FROM node:24.9.0-alpine AS production
 
 # Install pnpm
 RUN npm install -g pnpm@10.16.1
